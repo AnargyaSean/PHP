@@ -1,6 +1,6 @@
 # Aplikasi Pendaftaran Siswa Baru
 
-Aplikasi pembelajaran PHP dan MySQL dengan fitur tambah, lihat, ubah, dan hapus data (CRUD). Susunan berkas sengaja dibuat ringkas: `config.php` untuk koneksi, `index.php` untuk formulir dan daftar, lalu berkas terpisah untuk menyimpan, memperbarui, dan menghapus data.
+Aplikasi pembelajaran PHP dan MySQL dengan fitur tambah, lihat, ubah, dan hapus data (CRUD). Berkas koneksi ada di `includes/config.php`; halaman dan skrip CRUD ada di folder `api`.
 
 ## Yang dibutuhkan
 
@@ -23,9 +23,9 @@ Kolom tabel menyimpan nama, alamat, jenis kelamin, agama, sekolah asal, serta wa
 
 ## 3. Hubungkan PHP ke MySQL
 
-Buka `config.php`. Isian awal memakai host `localhost`, pengguna `root`, kata sandi kosong, dan database `pendaftaran_siswa`—umum untuk XAMPP lokal. Jika Anda mengatur kata sandi MySQL, ubah `$password` sesuai kata sandi itu. Jangan membagikan konfigurasi yang berisi kata sandi.
+Buka `includes/config.php`. Isian awal memakai host `localhost`, pengguna `root`, kata sandi kosong, dan database `pendaftaran_siswa`—umum untuk XAMPP lokal. Jika Anda mengatur kata sandi MySQL, ubah `$password` sesuai kata sandi itu. Jangan membagikan konfigurasi yang berisi kata sandi.
 
-File ini membuka koneksi dengan `new mysqli(...)` dan mengatur karakter `utf8mb4` agar teks Indonesia tersimpan dengan baik. Semua halaman memuat file ini melalui `require`.
+File ini membuka koneksi dengan `new mysqli(...)` dan mengatur karakter `utf8mb4` agar teks Indonesia tersimpan dengan baik. Semua skrip di `api` memuatnya melalui `require __DIR__ . '/../includes/config.php';`.
 
 ## 4. Jalankan aplikasi
 
@@ -35,7 +35,7 @@ Buka `http://localhost/pendaftaran-siswa/`. Isi formulir, simpan, lalu lihat dat
 
 1. Browser mengirim formulir dengan metode `POST` ke `simpan.php`.
 2. PHP membaca nilai dari `$_POST`, memeriksa kolom wajib, lalu menjalankan perintah `INSERT` MySQL.
-3. `config.php` menjadi jembatan koneksi PHP dan MySQL menggunakan `mysqli`.
+3. `includes/config.php` menjadi jembatan koneksi PHP dan MySQL menggunakan `mysqli`.
 4. `index.php` meminta daftar dengan `SELECT`, mengulang hasilnya, lalu mengirim HTML kembali ke browser.
 5. `edit.php` mengambil satu data berdasarkan `id`; `perbarui.php` menjalankan `UPDATE`; `hapus.php` menjalankan `DELETE`.
 6. Query yang mengandung data pengguna menggunakan prepared statement (`?` dan `bind_param`) agar nilai input tidak disatukan langsung ke perintah SQL. Teks yang ditampilkan di halaman dilewatkan ke `htmlspecialchars` melalui fungsi `e()`.
@@ -43,7 +43,7 @@ Buka `http://localhost/pendaftaran-siswa/`. Isi formulir, simpan, lalu lihat dat
 ## Jika terjadi masalah
 
 - Halaman tidak terbuka: pastikan Apache menyala dan folder berada di `htdocs/pendaftaran-siswa`.
-- Koneksi database gagal: pastikan MySQL menyala, nama database sudah dibuat, dan nilai host/pengguna/kata sandi di `config.php` sesuai.
+- Koneksi database gagal: pastikan MySQL menyala, nama database sudah dibuat, dan nilai host/pengguna/kata sandi di `includes/config.php` sesuai.
 - `mysqli` tidak ditemukan: aktifkan ekstensi `mysqli` pada PHP yang dipakai, lalu mulai ulang Apache.
 - Gaya tampilan tanpa internet tetap berfungsi, tetapi huruf khusus dari Google Fonts akan diganti font bawaan browser.
 

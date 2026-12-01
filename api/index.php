@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/config.php';
+require __DIR__ . '/../includes/config.php';
 
 $result = $db->query('SELECT id, nama, alamat, jenis_kelamin, agama, sekolah_asal, dibuat_pada FROM calon_siswa ORDER BY id DESC');
 $pesan = $_GET['status'] ?? '';
