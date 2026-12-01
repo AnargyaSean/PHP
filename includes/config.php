@@ -1,15 +1,16 @@
 <?php
-// Sesuaikan nilai ini dengan akun MySQL di komputer Anda.
-$host = 'localhost';
-$user = 'root';
-$password = '';
-$database = 'pendaftaran_siswa';
+$host = getenv('DB_HOST');
+$user = getenv('DB_USER');
+$password = getenv('DB_PASSWORD');
+$database = getenv('DB_NAME');
+$port = (int) getenv('DB_PORT');
 
-$db = new mysqli($host, $user, $password, $database);
-if ($db->connect_error) {
+if (!$host || !$user || !$password || !$database || !$port) {
     http_response_code(500);
-    exit('Koneksi database gagal. Periksa pengaturan di config.php.');
+    exit('Pengaturan koneksi database belum lengkap di Vercel.');
 }
+
+$db = new mysqli($host, $user, $password, $database, $port);
 $db->set_charset('utf8mb4');
 
 function e(string $value): string
