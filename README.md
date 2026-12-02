@@ -1,6 +1,6 @@
 # Aplikasi Pendaftaran Siswa Baru
 
-Aplikasi pembelajaran PHP dan MySQL dengan fitur tambah, lihat, ubah, dan hapus data (CRUD). Berkas koneksi ada di `includes/config.php`; halaman dan skrip CRUD ada di folder `api`.
+Aplikasi pembelajaran PHP dan MySQL dengan fitur tambah, lihat, ubah, dan hapus data (CRUD). Berkas koneksi ada di `includes/config.php`, halaman dan skrip CRUD ada di folder `api`.
 
 ## Yang dibutuhkan
 
