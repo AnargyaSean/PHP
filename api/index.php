@@ -32,7 +32,7 @@ $pesan = $_GET['status'] ?? '';
 
     <section class="card">
       <h2>Formulir pendaftaran</h2>
-      <form action="simpan.php" method="post">
+      <form action="/api/simpan.php" method="post">
         <label for="nama">Nama lengkap</label>
         <input id="nama" name="nama" type="text" maxlength="100" required>
 
