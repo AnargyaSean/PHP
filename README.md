@@ -51,4 +51,3 @@ Buka `http://localhost/pendaftaran-siswa/`. Isi formulir, simpan, lalu lihat dat
 
 - [Petani Kode — Tutorial PHP dan MySQL: Membuat Aplikasi CRUD (Pendaftaran Siswa Baru)](https://www.petanikode.com/tutorial-php-mysql/): acuan alur database, koneksi `mysqli`, formulir, daftar data, dan CRUD. Contoh di sini disusun ulang dengan prepared statement dan escaping keluaran.
 - [Fajar Baskoro — PHP Hypertext Preprocessor](https://fajarbaskoro.blogspot.com/2017/04/php-hypertext-prepocessor.html): tautan materi PHP yang diberikan.
-- [Boy Eep — Backend dan PHP Hypertext Preprocessor](https://boyeep.blogspot.com/2026/11/backend-dan-php-hypertext-prepocessor.html): referensi backend yang diberikan. Halaman Blogspot tersebut tidak dapat dibaca oleh alat penelusuran pada saat penyusunan; panduan mengikuti konsep PHP backend dasar dan alur Petani Kode.
