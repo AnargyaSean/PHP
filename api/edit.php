@@ -10,7 +10,7 @@ $siswa = $stmt->get_result()->fetch_assoc();
 if (!$siswa) { http_response_code(404); exit('Data siswa tidak ditemukan.'); }
 ?>
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ubah Data Siswa</title><link rel="stylesheet" href="style.css"></head>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ubah Data Siswa</title><link rel="stylesheet" href="/style.css"></head>
 <body><main class="container narrow"><header class="hero"><p class="eyebrow">Perbarui data</p><h1>Ubah pendaftaran</h1><p>Periksa kembali informasi calon siswa.</p></header>
 <section class="card"><form action="perbarui.php" method="post">
   <input type="hidden" name="id" value="<?= (int)$id ?>">
